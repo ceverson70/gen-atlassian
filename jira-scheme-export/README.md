@@ -94,4 +94,5 @@ This is **read-only** — it doesn't create or change anything on the target ins
 - All of these APIs require *Administer Jira* — you must be a Jira admin to use this, on whichever instance you're pointed at.
 - Ambiguous project names show a numbered list to pick from rather than guessing.
 - Name matching always falls back to an unfiltered full list before reporting "missing" — several Jira list endpoints only offer fuzzy/partial server-side filtering, which isn't safe to trust as a complete match on its own.
-- Actually creating things on the target instance (the next step after the dry-run report) is not built yet.
+- **Actually creating things on the target instance (the next step after the dry-run report) is not built yet — export and the dry-run resolver only.**
+- Testing status on `lib/resolve_schemes.py`: two bugs (unreliable fuzzy filter, missing whitespace-strip) were found and fixed via live runs against stage. A third bug (the three global scheme-list endpoints return flat objects, not the nested shape their project-scoped counterparts return) was found the same way, but the fix has so far **only been verified with an offline mock**, not re-confirmed against a live instance.
