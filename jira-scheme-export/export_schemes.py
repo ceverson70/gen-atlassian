@@ -281,7 +281,13 @@ def main(client=None, argv=None):
                 continue
 
             raw_id = data.get("id")
-            scheme_id = str(raw_id) if raw_id is not None else f"default-{slugify(data.get('name', 'unknown'))}"
+            if raw_id is not None:
+                scheme_id = str(raw_id)
+            else:
+                import hashlib, json as _json
+                _slug = slugify(data.get("name", "")) or "unnamed"
+                _hash = hashlib.sha1(_json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()[:8]
+                scheme_id = f"default-{_slug}-{_hash}"
             record = records.setdefault(scheme_id, {"data": data, "projects": []})
             record["projects"].append(
                 {"id": project_by_key[key]["id"], "key": key, "name": project_by_key[key]["name"]}
