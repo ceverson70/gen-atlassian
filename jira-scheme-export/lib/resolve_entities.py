@@ -23,7 +23,7 @@ def find_workflow(client, name):
 
     item = find_by_name(
         client,
-        "/rest/api/3/workflow/search",
+        "/rest/api/3/workflows",
         name,
         get_name,
         filter_param="workflowName",

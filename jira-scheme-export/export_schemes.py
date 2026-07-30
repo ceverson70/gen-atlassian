@@ -111,7 +111,11 @@ def fetch_and_write_deep_entities(client, run_dir, scheme_records):
         name_refs = {}
         for scheme_id, record in workflow_scheme_records.items():
             scheme_ref = {"id": scheme_id, "name": record["data"].get("name")}
-            for wf_name in set(record["data"].get("issueTypeMappings", {}).values()):
+            wf_names = set(record["data"].get("issueTypeMappings", {}).values())
+            default_wf = record["data"].get("defaultWorkflow")
+            if default_wf:
+                wf_names.add(default_wf)
+            for wf_name in wf_names:
                 _add_ref(name_refs, wf_name, scheme_ref)
 
         if name_refs:
@@ -276,7 +280,8 @@ def main(client=None, argv=None):
                 project_schemes[key][field_name] = None
                 continue
 
-            scheme_id = str(data.get("id"))
+            raw_id = data.get("id")
+            scheme_id = str(raw_id) if raw_id is not None else f"default-{slugify(data.get('name', 'unknown'))}"
             record = records.setdefault(scheme_id, {"data": data, "projects": []})
             record["projects"].append(
                 {"id": project_by_key[key]["id"], "key": key, "name": project_by_key[key]["name"]}

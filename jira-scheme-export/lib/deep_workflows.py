@@ -19,7 +19,7 @@ def fetch_workflows(client, workflow_names):
     result = {}
     for chunk in batch(names, WORKFLOW_NAME_BATCH_SIZE):
         values = client.get_all_pages(
-            "/rest/api/3/workflow/search",
+            "/rest/api/3/workflows",
             {"workflowName": chunk, "expand": "transitions,statuses"},
         )
         for value in values:
